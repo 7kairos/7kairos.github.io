@@ -22,6 +22,11 @@ function EntryDisclosure({ entry, open, onToggle }) {
       <div className={open ? 'disclosure-panel is-open' : 'disclosure-panel'} id={panelId} inert={!open}>
         <div className="disclosure-inner">
           <p className="entry-description">{entry.description}</p>
+          {entry.href && (
+            <div className="entry-link">
+              <a href={entry.href}>visit the portal</a>
+            </div>
+          )}
         </div>
       </div>
     </div>

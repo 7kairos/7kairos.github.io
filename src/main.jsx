@@ -152,10 +152,20 @@ function Weather() {
         </div>
         <div className="weather-activity">
           <span><span className="now-label">now</span><span className="separator"> · </span>{content.now}</span>
-          <LinkPreview className="receipt-link" href="./receipt/" aria-label="about me" preview="( ˘▽˘)っ about me!">
-            <img src={`${import.meta.env.BASE_URL}matcha-mug.png`} width="26" height="26" alt="" />
-            <span className="mug-steam" aria-hidden="true" />
-          </LinkPreview>
+          <div className="activity-links">
+            <LinkPreview
+              className="activity-link clipboard-link"
+              href="https://drive.google.com/file/d/1andvh6GKVji_Ommho5tQOiTvQ3fIjTMh/view?usp=sharing"
+              aria-label="open document"
+              preview="open document"
+            >
+              <img src={`${import.meta.env.BASE_URL}paper-pad.png`} width="34" height="34" alt="" />
+            </LinkPreview>
+            <LinkPreview className="activity-link receipt-link" href="./about/" aria-label="about me" preview="( ˘▽˘)っ about me!">
+              <img src={`${import.meta.env.BASE_URL}matcha-mug.png`} width="26" height="26" alt="" />
+              <span className="mug-steam" aria-hidden="true" />
+            </LinkPreview>
+          </div>
         </div>
       </figcaption>
     </figure>

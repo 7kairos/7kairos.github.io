@@ -16,8 +16,8 @@
       "url": "https://hass.rpi.edu/communication-and-media/communication-media-and-design"
     }
   ],
-  "focus": "product thinking & design for people.",
-  "now": "working on side projects",
+  "focus": "product thinking, & design for people.",
+  "now": "building this portfolio",
   "location": {
     "label": "troy, ny",
     "latitude": 42.73,
@@ -33,13 +33,20 @@
       "id": "projects",
       "label": "projects",
       "entries": [
-        { "title": "learn guitar with me!" },
         {
-          "title": "online school portal",
-          "year": "2026",
-          "href": "https://st-augustine-portal.sacrilege.workers.dev/"
+          "title": "learn guitar with me!",
+          "description": "coming soon. a guitar chord visualizer and learning tool, complete with my own personal sheet music."
         },
-        { "title": "my barista book" }
+        {
+          "title": "mock online school portal",
+          "year": "2026",
+          "href": "https://st-augustine-portal.sacrilege.workers.dev/",
+          "description": "a fictional school community platform. users can browse the account directory, view events, post messages to bulletin boards, and explore/join courses, clubs, and sports. incorporates features such as user profiles, account switching, notifications, reactions and replies, and a moderator console."
+        },
+        {
+          "title": "my barista book",
+          "description": "coming soon. a recipe book of my favorite drinks and craft syrups."
+        }
       ]
     },
     {
@@ -56,7 +63,7 @@
           "title": "digital creator & community platform",
           "role": "co-founder, community operations",
           "year": "2025-2026",
-          "description": "led recruitment and onboarding, screening 600+ applications. organized teams across programming, marketing, and events to support 70+ creators."
+          "description": "owned recruitment and onboarding, screening 600+ applications. handled community finances ($300). coordinated conflict resolution and internal communications across leadership teams, delegated responsibilities across teams of marketing, programming, and events to support 70+ creators."
         },
         {
           "title": "alpha gamma delta",

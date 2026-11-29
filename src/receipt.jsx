@@ -99,7 +99,7 @@ function PrinterPage() {
         <a className="home-link" href="../">back home</a>
         <span className="year">{content.year}</span>
       </header>
-      <main className="printer-page" aria-label="about receipt">
+      <main className="printer-page" aria-label="about me">
         <div className="receipt-machine">
           <div className="receipt-printer">
             <button type="button" onClick={printReceipt} aria-expanded={Boolean(printedAt)} aria-controls="paper-feed">

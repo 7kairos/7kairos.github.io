@@ -4,6 +4,7 @@ import localVisits from './scripts/local-visits.js'
 
 const pages = [
   'index.html',
+  'about/index.html',
   'receipt/index.html',
   'works/scam-awareness/index.html',
   'works/rpi-lost-and-found/index.html',
