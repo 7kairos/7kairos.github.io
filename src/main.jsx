@@ -156,8 +156,8 @@ function Weather() {
             <LinkPreview
               className="activity-link clipboard-link"
               href="https://drive.google.com/file/d/1andvh6GKVji_Ommho5tQOiTvQ3fIjTMh/view?usp=sharing"
-              aria-label="open document"
-              preview="open document"
+              aria-label="( *ˊᵕˋ) my resume!"
+              preview="my resume"
             >
               <img src={`${import.meta.env.BASE_URL}paper-pad.png`} width="34" height="34" alt="" />
             </LinkPreview>
