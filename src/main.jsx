@@ -155,7 +155,7 @@ function Weather() {
           <div className="activity-links">
             <LinkPreview
               className="activity-link clipboard-link"
-              href="https://drive.google.com/file/d/1andvh6GKVji_Ommho5tQOiTvQ3fIjTMh/view?usp=sharing"
+              href="https://drive.google.com/file/d/1gQ_dMR0HYAbl7n5gvvmEhzVRAebZDPNp/view"
               aria-label="my resume!"
               preview="( *ˊᵕˋ) my resume!"
             >
