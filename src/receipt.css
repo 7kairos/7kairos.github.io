@@ -253,7 +253,7 @@
 .polaroid .photo-window { aspect-ratio: 1; }
 
 .polaroid-back {
-  inset: 17% auto auto 14%;
+  inset: 11% auto auto 17%;
   transform: rotate(-9deg);
 }
 
@@ -263,19 +263,12 @@
   transform: rotate(-4deg);
 }
 
-.polaroid-front {
-  inset: 43% auto auto 35%;
-  transform: rotate(10deg);
-}
-
-.polaroid-front .photo-window { background: linear-gradient(155deg, #e2e7dc, #d8ded0); }
-
 .receipt-sketch { position: absolute; height: auto; }
 
 .sketch-stars { width: 66%; top: -12%; left: 36%; transform: rotate(12deg); }
 .sketch-umbrella { width: 73%; top: 43%; left: 24%; transform: rotate(5deg); }
 .sketch-leaves { width: 62%; top: -12%; left: 35%; transform: rotate(13deg); }
-.sketch-bunny { width: 60%; top: 61%; left: -5%; transform: rotate(-10deg); }
+.sketch-bunny { width: 60%; top: 75%; left: -12%; transform: rotate(-10deg); }
 
 @media (max-width: 52rem) {
   .printer-page {
@@ -313,8 +306,78 @@
   }
 }
 
-.tool-orbit {
+.tool-folder {
+  --folder-front-height: clamp(2.65rem, 25cqi, 4rem);
+  --folder-width: min(88%, 12.75rem);
   position: absolute;
+  inset: auto 0 12%;
+  height: 58%;
+}
+
+.tool-folder-back, .tool-folder-front {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: var(--folder-width);
+  height: var(--folder-front-height);
+  translate: -50% 0;
+  border-radius: 0.5rem;
+}
+
+.tool-folder-back {
+  z-index: 0;
+  bottom: 0.3rem;
+  border: 1px solid #aab69d;
+  background: #b8c6a9;
+  transform: rotate(-4deg);
+}
+
+.tool-folder-back::before {
+  position: absolute;
+  top: -0.56rem;
+  left: -1px;
+  width: 43%;
+  height: 0.85rem;
+  border: 1px solid #aab69d;
+  border-bottom: 0;
+  border-radius: 0.43rem 0.65rem 0 0;
+  background: inherit;
+  content: '';
+}
+
+.tool-folder-front {
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.28rem;
+  padding-inline: clamp(0.45rem, 5cqi, 0.85rem);
+  border: 1px solid #a4b097;
+  background: linear-gradient(165deg, #e7eddc, #cedac1);
+  box-shadow: inset 0 1px #fff8, 1px 5px 11px #43503424;
+  color: #28372a;
+  font-size: clamp(0.65rem, 6.1cqi, 0.9rem);
+  font-weight: 500;
+  text-align: left;
+}
+
+.tool-folder-front:hover { background: #e7eddc; }
+
+.tool-folder-chevron {
+  flex: none;
+  width: 0.36rem;
+  height: 0.36rem;
+  margin: 0.17rem 0.1rem 0 0;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+.tool-folder[data-open=true] .tool-folder-chevron { transform: translateY(-0.18rem) rotate(135deg); }
+
+.tool-folder-items {
+  position: absolute;
+  z-index: 1;
   inset: 0;
   margin: 0;
   padding: 0;
@@ -322,88 +385,43 @@
   pointer-events: none;
 }
 
-.tool-float {
+.tool-folder-item {
   position: absolute;
-  top: var(--tool-y);
-  left: var(--tool-x);
-  translate: -50% -50%;
-  pointer-events: auto;
-}
-
-.tool-float:hover, .tool-float:focus-within { z-index: 1; }
-.tool-float[data-open=true] { z-index: 2; }
-
-.tool-tile {
-  display: block;
-  width: clamp(2.125rem, 22cqi, 3.45rem);
-  aspect-ratio: 1;
-  padding: 0;
-  border: 0;
-  border-radius: 24%;
-  background: transparent;
-}
-
-.tool-face {
+  left: var(--peek-x);
+  bottom: calc(var(--folder-front-height) + 1px);
   display: grid;
   place-items: center;
-  width: 100%;
-  height: 100%;
-  border: 1px solid #d9dbcf;
-  border-radius: inherit;
-  background: #fffdf6;
-  pointer-events: none;
-  box-shadow: 0 2px 0 #e0e0d5, 0 5px 13px #3d492220;
-  transform: rotate(var(--tool-angle));
+  width: clamp(1.55rem, 20cqi, 3.05rem);
+  aspect-ratio: 1;
+  translate: -50% 50%;
+  transform: rotate(var(--fan-angle)) scale(0.87);
+  border: 1px solid #dcdcd1;
+  border-radius: 22%;
+  background: #fffdf5;
+  box-shadow: 0 3px 8px #3d492225;
 }
 
-.tool-float:nth-child(3n + 2) .tool-face { background: #eef1e7; }
-.tool-float:nth-child(3n) .tool-face { background: #eef4f4; }
+.tool-folder-item:nth-child(even) { background: #f0f2e8; }
+.tool-folder-item img { display: block; width: 64%; height: 64%; object-fit: contain; }
 
-.tool-tile img { display: block; width: 52%; height: 52%; object-fit: contain; }
-.tool-tile[aria-expanded=true] .tool-face { border-color: #9da894; }
+.tool-folder[data-open=true] .tool-folder-items { pointer-events: auto; }
 
-.tool-label {
-  position: absolute;
-  z-index: 1;
-  bottom: calc(100% + 0.6rem);
-  left: 50%;
-  translate: -50% 0;
-  padding: 0.32rem 0.48rem;
-  border: 1px solid var(--line);
-  border-radius: 0.35rem;
-  background: #fffdf6;
-  box-shadow: 0 3px 9px #39483c19;
-  color: #344433;
-  font-size: 0.72rem;
-  white-space: nowrap;
-  pointer-events: none;
+.tool-folder[data-open=true] .tool-folder-item {
+  left: var(--fan-x);
+  bottom: var(--fan-y);
+  transform: rotate(var(--fan-angle));
 }
-
-.tool-float[data-label-align=start] .tool-label { left: 0; translate: none; }
-.tool-float[data-label-align=end] .tool-label { left: auto; right: 0; translate: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .tool-face {
-    animation: tool-drift var(--tool-period) ease-in-out var(--tool-delay) infinite;
-    transition: transform 180ms ease, box-shadow 180ms ease;
+  .tool-folder-item {
+    transition: left 300ms ease, bottom 300ms ease, transform 300ms ease;
   }
 
-  .tool-float:is(:hover, :focus-within, [data-open=true]) .tool-face { animation-play-state: paused; }
-
-  .tool-tile:is(:hover, :focus-visible, [aria-expanded=true]) .tool-face {
-    transform: translateY(-3px) rotate(0) scale(1.1);
-    box-shadow: 0 4px 0 #d9dbd1, 0 9px 16px #39483c29;
+  .tool-folder[data-open=true] .tool-folder-item {
+    transition-duration: 460ms;
+    transition-timing-function: cubic-bezier(0.2, 0.85, 0.3, 1.12);
+    transition-delay: var(--stagger);
   }
 
-  .tool-label:not([hidden]) { animation: tool-label-in 150ms ease-out both; }
-}
-
-@keyframes tool-drift {
-  0%, 100% { translate: 0 1px; rotate: -2deg; }
-  50% { translate: var(--tool-drift) -5px; rotate: 3deg; }
-}
-
-@keyframes tool-label-in {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
+  .tool-folder-chevron { transition: transform 220ms ease; }
 }

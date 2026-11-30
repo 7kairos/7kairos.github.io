@@ -1,77 +1,47 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useState } from 'react'
+import github from './assets/tools/github.png'
+import photoshop from './assets/tools/adobephotoshop.png'
+import illustrator from './assets/tools/adobeillustrator.png'
+import canva from './assets/tools/canva.png'
+import cloudflare from './assets/tools/cloudflare.png'
+import figma from './assets/tools/figma.png'
+import framer from './assets/tools/framer.png'
 
-const icons = import.meta.glob('./assets/tools/*.png', { eager: true, query: '?url', import: 'default' })
+const tools = [
+  { name: 'GitHub', icon: github, x: 12, y: 91, angle: -9 },
+  { name: 'Photoshop', icon: photoshop, x: 37, y: 96, angle: -4 },
+  { name: 'Illustrator', icon: illustrator, x: 63, y: 94, angle: 5 },
+  { name: 'Canva', icon: canva, x: 88, y: 89, angle: 9 },
+  { name: 'Cloudflare', icon: cloudflare, x: 24, y: 60, angle: -7 },
+  { name: 'Figma', icon: figma, x: 50, y: 62, angle: 2 },
+  { name: 'Framer', icon: framer, x: 76, y: 59, angle: 7 },
+]
 
-// Positions follow the edges of the photo strip and polaroids.
-const tools = {
-  left: [
-    ['Photoshop', 'adobephotoshop', 15, 14, -11],
-    ['Illustrator', 'adobeillustrator', 49, 6, 8],
-    ['After Effects', 'adobeaftereffects', 87, 24, -7],
-    ['Figma', 'figma', 10, 43, -8],
-    ['Framer', 'framer', 87, 56, 10],
-    ['Canva', 'canva', 15, 79, 8],
-    ['DaVinci Resolve', 'davinciresolve', 70, 91, -10],
-  ],
-  right: [
-    ['GitHub', 'github', 19, 10, -8],
-    ['VS Code', 'visualstudiocode', 52, 5, 8],
-    ['Cloudflare', 'cloudflare', 88, 18, -9],
-    ['Docker', 'docker', 10, 53, 9],
-    ['Cinema 4D', 'cinema4d', 89, 54, 12],
-    ['Blender', 'blender', 54, 94, -9],
-  ],
-}
-
-export default function ToolTiles({ side }) {
-  const [open, setOpen] = useState(null)
-  const list = useRef(null)
-
-  useEffect(() => {
-    if (!open) return
-
-    function dismissOutside(event) {
-      if (!list.current.contains(event.target)) setOpen(null)
-    }
-
-    function dismissOnEscape(event) {
-      if (event.key === 'Escape') setOpen(null)
-    }
-
-    document.addEventListener('pointerdown', dismissOutside)
-    document.addEventListener('keydown', dismissOnEscape)
-    return () => {
-      document.removeEventListener('pointerdown', dismissOutside)
-      document.removeEventListener('keydown', dismissOnEscape)
-    }
-  }, [open])
+export default function ToolFolder() {
+  const [open, setOpen] = useState(false)
 
   return (
-    <ul className="tool-orbit" aria-label="tools i use" ref={list}>
-      {tools[side].map(([name, icon, x, y, angle], index) => (
-        <li
-          className="tool-float"
-          key={icon}
-          data-label-align={x < 30 ? 'start' : x > 70 ? 'end' : 'center'}
-          data-open={open === icon}
-          style={{
-            '--tool-x': `${x}%`, '--tool-y': `${y}%`, '--tool-angle': `${angle}deg`,
-            '--tool-period': `${5.2 + (index % 3) * 0.85}s`, '--tool-delay': `${-(index * 0.89 + (side === 'right' ? 1.2 : 0))}s`,
-            '--tool-drift': `${angle < 0 ? -4 : 4}px`,
-          }}
-        >
-          <button
-            className="tool-tile" type="button" aria-label={name}
-            aria-expanded={open === icon} aria-controls={`tool-label-${icon}`}
-            onClick={() => setOpen(open === icon ? null : icon)}
-          >
-            <span className="tool-face">
-              <img src={icons[`./assets/tools/${icon}.png`]} width="96" height="96" alt="" />
-            </span>
-          </button>
-          <span className="tool-label" id={`tool-label-${icon}`} hidden={open !== icon}>{name}</span>
-        </li>
-      ))}
-    </ul>
+    <div className="tool-folder" data-open={open} onKeyDown={(event) => {
+      if (event.key === 'Escape') setOpen(false)
+    }}>
+      <div className="tool-folder-back" aria-hidden="true" />
+      <button
+        className="tool-folder-front" type="button" aria-expanded={open} aria-controls="tool-folder-items"
+        onClick={() => setOpen((previous) => !previous)}
+      >
+        <span>my tool stack</span>
+        <span className="tool-folder-chevron" aria-hidden="true" />
+      </button>
+      <ul className="tool-folder-items" id="tool-folder-items" aria-label="tools" aria-hidden={!open}>
+        {tools.map(({ name, icon, x, y, angle }, index) => (
+          <li key={name} className="tool-folder-item" title={open ? name : undefined} style={{
+            '--fan-x': `${x}%`, '--fan-y': `${y}%`, '--fan-angle': `${angle}deg`,
+            '--peek-x': `${33 + index * 5.6}%`, '--stagger': `${index * 27}ms`,
+          }}>
+            <img src={icon} alt={name} width="96" height="96" />
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
