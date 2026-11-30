@@ -159,11 +159,14 @@ function Weather() {
               aria-label="my resume!"
               preview="( *ˊᵕˋ) my resume!"
             >
-              <img src={`${import.meta.env.BASE_URL}paper-pad.png`} width="34" height="34" alt="" />
+              <img src={`${import.meta.env.BASE_URL}paper-pad.png`} width="103" height="128" alt="" />
             </LinkPreview>
             <LinkPreview className="activity-link receipt-link" href="./about/" aria-label="about me" preview="( ˘▽˘)っ about me!">
-              <img src={`${import.meta.env.BASE_URL}matcha-mug.png`} width="26" height="26" alt="" />
+              <img src={`${import.meta.env.BASE_URL}matcha-mug.png`} width="135" height="128" alt="" />
               <span className="mug-steam" aria-hidden="true" />
+            </LinkPreview>
+            <LinkPreview className="activity-link stamp-link" href="./reviews/" aria-label="enjoying this site? visit reviews" preview="enjoying this site?">
+              <img src={`${import.meta.env.BASE_URL}flower-postage-stamp.png`} width="304" height="400" alt="" />
             </LinkPreview>
           </div>
         </div>

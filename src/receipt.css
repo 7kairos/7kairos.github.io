@@ -1,6 +1,6 @@
 .printer-page {
   display: grid;
-  grid-template-areas: 'left printer right';
+  grid-template-areas: 'left printer right' 'tools tools tools';
   grid-template-columns: minmax(0, 1fr) minmax(19rem, 26rem) minmax(0, 1fr);
   align-items: start;
   gap: clamp(0.75rem, 3vw, 2.75rem);
@@ -55,9 +55,9 @@
 
 .receipt-feed {
   --print-duration: 3.5s;
-  position: absolute;
+  position: relative;
   z-index: 2;
-  inset: -0.9rem 0 auto;
+  margin-top: -0.9rem;
   display: grid;
   grid-template-rows: 1fr;
   animation: feed-paper var(--print-duration) step-end both;
@@ -273,12 +273,11 @@
 
 @media (max-width: 52rem) {
   .printer-page {
-    grid-template-areas: 'printer printer' 'left right';
+    grid-template-areas: 'printer printer' 'left right' 'tools tools';
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 0.75rem;
   }
 
-  .receipt-output { min-height: 36rem; }
 
   .receipt-collage-left { margin-top: 0.25rem; }
   .receipt-collage-right { margin-top: 1.15rem; }
@@ -288,8 +287,11 @@
   .receipt-feed, .receipt-paper { animation: none; }
 }
 
+.receipt-tools-print { display: none; }
+
 @media print {
-  .page .masthead, .receipt-printer, .receipt-collage { display: none; }
+  .receipt-tools-print { display: block; }
+  .page .masthead, .receipt-printer, .receipt-collage, .tool-shelf { display: none; }
   .printer-page { display: block; }
   .receipt-machine { width: 100%; }
   .printer-page, .receipt-paper, .receipt-feed, .receipt-clip {
@@ -303,5 +305,62 @@
     width: 100%;
     background: white;
     print-color-adjust: exact;
+  }
+}
+
+.tool-shelf {
+  grid-area: tools;
+  width: min(100%, 48rem);
+  justify-self: center;
+  padding-block: 1rem 1.5rem;
+  border-top: 1px dashed var(--line);
+  text-align: center;
+}
+
+.tool-shelf h2 {
+  margin: 0 0 1.1rem;
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.tool-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-tile {
+  --tile-x: 0deg;
+  --tile-y: 0deg;
+  display: grid;
+  flex: 0 1 calc((100% - 3.9rem) / 7);
+  min-width: min(100%, 6.15rem);
+  min-height: 5.35rem;
+  justify-items: center;
+  align-content: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.25rem;
+  border: 1px solid #deddd0;
+  border-radius: 0.65rem;
+  background: #fffdf6;
+  box-shadow: 0 2px 0 #d9dbd1;
+  font-size: 0.69rem;
+  transition: transform 190ms ease, box-shadow 190ms ease;
+}
+
+.tool-tile img { display: block; width: 1.8rem; height: 1.8rem; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tool-tile:hover {
+    position: relative;
+    z-index: 1;
+    transform: perspective(350px) translateY(-5px) rotateX(var(--tile-x)) rotateY(var(--tile-y));
+    box-shadow: 0 9px 16px #39483c21;
+    transition-duration: 110ms;
   }
 }

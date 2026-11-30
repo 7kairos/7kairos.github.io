@@ -1,3 +1,5 @@
+import { handleGuestbook } from './guestbook.js'
+
 const noStore = { 'Cache-Control': 'no-store' }
 // Reuse the visit number when a tab reloads or submits the same token again.
 const saveVisit = `
@@ -34,6 +36,7 @@ export default {
   fetch(request, env) {
     const url = new URL(request.url)
     if (url.pathname === '/api/visit') return handleVisit(request, env.DB)
+    if (url.pathname === '/api/guestbook') return handleGuestbook(request, env)
 
     const { pathname } = url
     if (request.method !== 'GET' && request.method !== 'HEAD') {

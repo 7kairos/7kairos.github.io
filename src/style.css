@@ -255,20 +255,16 @@ button:focus-visible, a:focus-visible {
   position: relative;
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  min-height: 2.25rem;
+  width: 2.75rem;
+  min-height: 2.75rem;
   margin-block: -0.45rem;
   border-radius: 4px;
 }
 
-.receipt-link { justify-items: end; }
-
-.clipboard-link img { display: block; }
-
-.receipt-link img {
+.activity-link img {
   display: block;
-  width: 1.625rem;
-  height: 1.625rem;
+  width: auto;
+  height: 2rem;
 }
 
 .mug-steam {
@@ -283,10 +279,22 @@ button:focus-visible, a:focus-visible {
   pointer-events: none;
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .clipboard-link:hover img { animation: clipboard-wiggle 0.45s ease-in-out; }
-  .receipt-link:hover img { animation: mug-tilt 0.95s ease-in-out infinite; }
-  .receipt-link:hover .mug-steam { animation: mug-steam 0.95s ease-out infinite; }
+@media (prefers-reduced-motion: no-preference) {
+  .clipboard-link:is(:hover, :focus-visible) img { animation: clipboard-wiggle 0.45s ease-in-out; }
+  .receipt-link:is(:hover, :focus-visible) img { animation: mug-tilt 0.95s ease-in-out infinite; }
+  .receipt-link:is(:hover, :focus-visible) .mug-steam { animation: mug-steam 0.95s ease-out infinite; }
+  .stamp-link img { animation: stamp-bounce 0.65s 0.4s both; }
+  .stamp-link:is(:hover, :focus-visible) img { animation: stamp-peel 0.65s both; }
+}
+
+@keyframes stamp-bounce {
+  40% { transform: translateY(-5px) rotate(12deg); }
+  75% { transform: translateY(1px) rotate(-5deg); }
+}
+
+@keyframes stamp-peel {
+  45% { transform: perspective(90px) translateY(-5px) rotateY(-22deg) rotate(12deg); }
+  75% { transform: rotate(-5deg); }
 }
 
 @keyframes clipboard-wiggle {

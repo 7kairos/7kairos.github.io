@@ -8,6 +8,13 @@
       "when": 1795527660000,
       "tag": "0000_visit_sessions",
       "breakpoints": false
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796040000000,
+      "tag": "0001_guestbook",
+      "breakpoints": false
     }
   ]
 }

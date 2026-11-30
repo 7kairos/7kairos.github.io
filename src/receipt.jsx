@@ -5,6 +5,7 @@ import '@fontsource/ibm-plex-mono/latin-400.css'
 import '@fontsource/ibm-plex-mono/latin-500.css'
 import content from './content.json'
 import ReceiptCollage from './ReceiptCollage'
+import ToolTiles from './ToolTiles'
 import { getVisitNumber } from './visits'
 import { installClickSounds, playPrintSound } from './sounds'
 import './style.css'
@@ -49,7 +50,7 @@ function Receipt({ printedAt, orderNumber }) {
           <time dateTime={printedAt.toISOString()}>{timeFormat.format(printedAt).toLowerCase()}</time>
         </p>
       </header>
-      <section className="receipt-group">
+      <section className="receipt-group receipt-tools-print">
         <h2>what i use:</h2>
         <ul>
           <li>adobe creative suite</li>
@@ -119,6 +120,7 @@ function PrinterPage() {
         </div>
         <ReceiptCollage side="left" />
         <ReceiptCollage side="right" />
+        <ToolTiles />
       </main>
     </div>
   )
