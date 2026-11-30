@@ -5,7 +5,6 @@ import '@fontsource/ibm-plex-mono/latin-400.css'
 import '@fontsource/ibm-plex-mono/latin-500.css'
 import content from './content.json'
 import ReceiptCollage from './ReceiptCollage'
-import ToolTiles from './ToolTiles'
 import { getVisitNumber } from './visits'
 import { installClickSounds, playPrintSound } from './sounds'
 import './style.css'
@@ -120,7 +119,6 @@ function PrinterPage() {
         </div>
         <ReceiptCollage side="left" />
         <ReceiptCollage side="right" />
-        <ToolTiles />
       </main>
     </div>
   )

@@ -1,34 +1,77 @@
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
 const icons = import.meta.glob('./assets/tools/*.png', { eager: true, query: '?url', import: 'default' })
-const tools = [
-  ['Photoshop', 'adobephotoshop'], ['Illustrator', 'adobeillustrator'], ['After Effects', 'adobeaftereffects'],
-  ['Figma', 'figma'], ['Framer', 'framer'], ['GitHub', 'github'], ['VS Code', 'visualstudiocode'],
-  ['Cloudflare', 'cloudflare'], ['Canva', 'canva'], ['Docker', 'docker'],
-  ['DaVinci Resolve', 'davinciresolve'], ['Cinema 4D', 'cinema4d'], ['Blender', 'blender'],
-]
 
-function tiltTile(event) {
-  const tile = event.currentTarget
-  const box = tile.getBoundingClientRect()
-  const x = (event.clientX - box.left) / box.width - 0.5
-  const y = (event.clientY - box.top) / box.height - 0.5
-  tile.style.setProperty('--tile-x', `${-y * 22}deg`)
-  tile.style.setProperty('--tile-y', `${x * 22}deg`)
+// Positions follow the edges of the photo strip and polaroids.
+const tools = {
+  left: [
+    ['Photoshop', 'adobephotoshop', 15, 14, -11],
+    ['Illustrator', 'adobeillustrator', 49, 6, 8],
+    ['After Effects', 'adobeaftereffects', 87, 24, -7],
+    ['Figma', 'figma', 10, 43, -8],
+    ['Framer', 'framer', 87, 56, 10],
+    ['Canva', 'canva', 15, 79, 8],
+    ['DaVinci Resolve', 'davinciresolve', 70, 91, -10],
+  ],
+  right: [
+    ['GitHub', 'github', 19, 10, -8],
+    ['VS Code', 'visualstudiocode', 52, 5, 8],
+    ['Cloudflare', 'cloudflare', 88, 18, -9],
+    ['Docker', 'docker', 10, 53, 9],
+    ['Cinema 4D', 'cinema4d', 89, 54, 12],
+    ['Blender', 'blender', 54, 94, -9],
+  ],
 }
 
-export default function ToolTiles() {
+export default function ToolTiles({ side }) {
+  const [open, setOpen] = useState(null)
+  const list = useRef(null)
+
+  useEffect(() => {
+    if (!open) return
+
+    function dismissOutside(event) {
+      if (!list.current.contains(event.target)) setOpen(null)
+    }
+
+    function dismissOnEscape(event) {
+      if (event.key === 'Escape') setOpen(null)
+    }
+
+    document.addEventListener('pointerdown', dismissOutside)
+    document.addEventListener('keydown', dismissOnEscape)
+    return () => {
+      document.removeEventListener('pointerdown', dismissOutside)
+      document.removeEventListener('keydown', dismissOnEscape)
+    }
+  }, [open])
+
   return (
-    <section className="tool-shelf" aria-labelledby="tools-heading">
-      <h2 id="tools-heading">what i use</h2>
-      <ul className="tool-grid">
-        {tools.map(([name, icon]) => (
-          <li className="tool-tile" key={icon} onPointerMove={tiltTile}>
-            <img src={icons[`./assets/tools/${icon}.png`]} width="96" height="96" alt="" />
-            <span>{name}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <ul className="tool-orbit" aria-label="tools i use" ref={list}>
+      {tools[side].map(([name, icon, x, y, angle], index) => (
+        <li
+          className="tool-float"
+          key={icon}
+          data-label-align={x < 30 ? 'start' : x > 70 ? 'end' : 'center'}
+          data-open={open === icon}
+          style={{
+            '--tool-x': `${x}%`, '--tool-y': `${y}%`, '--tool-angle': `${angle}deg`,
+            '--tool-period': `${5.2 + (index % 3) * 0.85}s`, '--tool-delay': `${-(index * 0.89 + (side === 'right' ? 1.2 : 0))}s`,
+            '--tool-drift': `${angle < 0 ? -4 : 4}px`,
+          }}
+        >
+          <button
+            className="tool-tile" type="button" aria-label={name}
+            aria-expanded={open === icon} aria-controls={`tool-label-${icon}`}
+            onClick={() => setOpen(open === icon ? null : icon)}
+          >
+            <span className="tool-face">
+              <img src={icons[`./assets/tools/${icon}.png`]} width="96" height="96" alt="" />
+            </span>
+          </button>
+          <span className="tool-label" id={`tool-label-${icon}`} hidden={open !== icon}>{name}</span>
+        </li>
+      ))}
+    </ul>
   )
 }

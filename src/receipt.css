@@ -1,9 +1,9 @@
 .printer-page {
   display: grid;
-  grid-template-areas: 'left printer right' 'tools tools tools';
+  grid-template-areas: 'left printer right';
   grid-template-columns: minmax(0, 1fr) minmax(19rem, 26rem) minmax(0, 1fr);
   align-items: start;
-  gap: clamp(0.75rem, 3vw, 2.75rem);
+  gap: clamp(1rem, 2.7vw, 2.1rem);
   max-width: 62rem;
   margin: 0 auto;
   padding-block: clamp(2.5rem, 8vh, 5rem) 3rem;
@@ -188,10 +188,10 @@
 
 .receipt-collage {
   position: relative;
-  width: min(100%, 14.5rem);
-  aspect-ratio: 3 / 4.15;
+  width: min(100%, 17rem);
+  aspect-ratio: 3 / 4.2;
   justify-self: center;
-  pointer-events: none;
+  container-type: inline-size;
 }
 
 .receipt-collage-left {
@@ -201,7 +201,13 @@
 
 .receipt-collage-right {
   grid-area: right;
-  margin-top: 3.25rem;
+  margin-top: 3rem;
+}
+
+.collage-art {
+  position: absolute;
+  inset: 9% 3% 8%;
+  pointer-events: none;
 }
 
 .photo-strip, .polaroid {
@@ -212,8 +218,8 @@
 }
 
 .photo-strip {
-  inset: 14% auto auto 12%;
-  width: 51%;
+  inset: 12% auto auto 25%;
+  width: 46%;
   padding: 5% 4% 9%;
   transform: rotate(-8deg);
 }
@@ -240,14 +246,14 @@
 .photo-strip .photo-window:nth-child(2) { background: linear-gradient(155deg, #e4e8de, #d9ded1); }
 
 .polaroid {
-  width: 59%;
+  width: 53%;
   padding: 5% 5% 14%;
 }
 
 .polaroid .photo-window { aspect-ratio: 1; }
 
 .polaroid-back {
-  inset: 18% auto auto 8%;
+  inset: 17% auto auto 14%;
   transform: rotate(-9deg);
 }
 
@@ -258,7 +264,7 @@
 }
 
 .polaroid-front {
-  inset: 49% auto auto 35%;
+  inset: 43% auto auto 35%;
   transform: rotate(10deg);
 }
 
@@ -266,20 +272,19 @@
 
 .receipt-sketch { position: absolute; height: auto; }
 
-.sketch-stars { width: 75%; top: -12%; left: 28%; transform: rotate(12deg); }
-.sketch-umbrella { width: 80%; top: 49%; left: 20%; transform: rotate(5deg); }
-.sketch-leaves { width: 66%; top: -14%; left: 34%; transform: rotate(13deg); }
-.sketch-bunny { width: 64%; top: 71%; left: -10%; transform: rotate(-10deg); }
+.sketch-stars { width: 66%; top: -12%; left: 36%; transform: rotate(12deg); }
+.sketch-umbrella { width: 73%; top: 43%; left: 24%; transform: rotate(5deg); }
+.sketch-leaves { width: 62%; top: -12%; left: 35%; transform: rotate(13deg); }
+.sketch-bunny { width: 60%; top: 61%; left: -5%; transform: rotate(-10deg); }
 
 @media (max-width: 52rem) {
   .printer-page {
-    grid-template-areas: 'printer printer' 'left right' 'tools tools';
+    grid-template-areas: 'printer printer' 'left right';
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 0.75rem;
+    row-gap: 2rem;
   }
 
-
-  .receipt-collage-left { margin-top: 0.25rem; }
+  .receipt-collage-left { margin-top: 0; }
   .receipt-collage-right { margin-top: 1.15rem; }
 }
 
@@ -291,7 +296,7 @@
 
 @media print {
   .receipt-tools-print { display: block; }
-  .page .masthead, .receipt-printer, .receipt-collage, .tool-shelf { display: none; }
+  .page .masthead, .receipt-printer, .receipt-collage { display: none; }
   .printer-page { display: block; }
   .receipt-machine { width: 100%; }
   .printer-page, .receipt-paper, .receipt-feed, .receipt-clip {
@@ -308,59 +313,97 @@
   }
 }
 
-.tool-shelf {
-  grid-area: tools;
-  width: min(100%, 48rem);
-  justify-self: center;
-  padding-block: 1rem 1.5rem;
-  border-top: 1px dashed var(--line);
-  text-align: center;
-}
-
-.tool-shelf h2 {
-  margin: 0 0 1.1rem;
-  color: var(--accent);
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-.tool-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.65rem;
+.tool-orbit {
+  position: absolute;
+  inset: 0;
   margin: 0;
   padding: 0;
   list-style: none;
+  pointer-events: none;
 }
+
+.tool-float {
+  position: absolute;
+  top: var(--tool-y);
+  left: var(--tool-x);
+  translate: -50% -50%;
+  pointer-events: auto;
+}
+
+.tool-float:hover, .tool-float:focus-within { z-index: 1; }
+.tool-float[data-open=true] { z-index: 2; }
 
 .tool-tile {
-  --tile-x: 0deg;
-  --tile-y: 0deg;
-  display: grid;
-  flex: 0 1 calc((100% - 3.9rem) / 7);
-  min-width: min(100%, 6.15rem);
-  min-height: 5.35rem;
-  justify-items: center;
-  align-content: center;
-  gap: 0.45rem;
-  padding: 0.6rem 0.25rem;
-  border: 1px solid #deddd0;
-  border-radius: 0.65rem;
-  background: #fffdf6;
-  box-shadow: 0 2px 0 #d9dbd1;
-  font-size: 0.69rem;
-  transition: transform 190ms ease, box-shadow 190ms ease;
+  display: block;
+  width: clamp(2.125rem, 22cqi, 3.45rem);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 24%;
+  background: transparent;
 }
 
-.tool-tile img { display: block; width: 1.8rem; height: 1.8rem; }
+.tool-face {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #d9dbcf;
+  border-radius: inherit;
+  background: #fffdf6;
+  pointer-events: none;
+  box-shadow: 0 2px 0 #e0e0d5, 0 5px 13px #3d492220;
+  transform: rotate(var(--tool-angle));
+}
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .tool-tile:hover {
-    position: relative;
-    z-index: 1;
-    transform: perspective(350px) translateY(-5px) rotateX(var(--tile-x)) rotateY(var(--tile-y));
-    box-shadow: 0 9px 16px #39483c21;
-    transition-duration: 110ms;
+.tool-float:nth-child(3n + 2) .tool-face { background: #eef1e7; }
+.tool-float:nth-child(3n) .tool-face { background: #eef4f4; }
+
+.tool-tile img { display: block; width: 52%; height: 52%; object-fit: contain; }
+.tool-tile[aria-expanded=true] .tool-face { border-color: #9da894; }
+
+.tool-label {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + 0.6rem);
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.32rem 0.48rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: #fffdf6;
+  box-shadow: 0 3px 9px #39483c19;
+  color: #344433;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tool-float[data-label-align=start] .tool-label { left: 0; translate: none; }
+.tool-float[data-label-align=end] .tool-label { left: auto; right: 0; translate: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tool-face {
+    animation: tool-drift var(--tool-period) ease-in-out var(--tool-delay) infinite;
+    transition: transform 180ms ease, box-shadow 180ms ease;
   }
+
+  .tool-float:is(:hover, :focus-within, [data-open=true]) .tool-face { animation-play-state: paused; }
+
+  .tool-tile:is(:hover, :focus-visible, [aria-expanded=true]) .tool-face {
+    transform: translateY(-3px) rotate(0) scale(1.1);
+    box-shadow: 0 4px 0 #d9dbd1, 0 9px 16px #39483c29;
+  }
+
+  .tool-label:not([hidden]) { animation: tool-label-in 150ms ease-out both; }
+}
+
+@keyframes tool-drift {
+  0%, 100% { translate: 0 1px; rotate: -2deg; }
+  50% { translate: var(--tool-drift) -5px; rotate: 3deg; }
+}
+
+@keyframes tool-label-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
