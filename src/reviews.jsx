@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Click } from '@animate-ui/react/primitives/effects/click'
 import '@fontsource/ibm-plex-mono/latin-400.css'
 import '@fontsource/ibm-plex-mono/latin-500.css'
+import { installClickSounds } from './sounds'
 import Sketchboard, { PostedSketch } from './Sketchboard'
 import { loadPosts, localPreview, submitPost } from './guestbook-api'
 import { maxMessage, maxName } from './guestbook-model'
@@ -18,7 +20,7 @@ function PinnedNote({ post }) {
       <article>
         <header className="note-byline">
           <h3>{name || 'anonymous visitor'}</h3>
-          <time dateTime={createdAt}>{dateFormat.format(new Date(createdAt))}</time>
+          <time dateTime={createdAt}>{dateFormat.format(new Date(createdAt)).toLowerCase()}</time>
         </header>
         {message && <p>{message}</p>}
         {board && <PostedSketch board={board} />}
@@ -29,27 +31,19 @@ function PinnedNote({ post }) {
 
 function PinnedNotes({ posts, loading, error, next, onLoad }) {
   return (
-    <section className="guestbook-leaf pinned-leaf" id="posted-notes" aria-labelledby="pinned-title">
-      <div className="leaf-heading">
-        <h2 id="pinned-title">Pinned notes</h2>
-        <p>Messages, reviews, and little drawings left here.</p>
-      </div>
-      <div className="pinned-board">
-        {posts.length ? (
-          <ul className="pinned-notes">{posts.map((post) => <PinnedNote key={post.id} post={post} />)}</ul>
-        ) : !error && (
-          <div className="pinned-note empty-note">
-            <span className="pushpin" aria-hidden="true" />
-            <p>{loading ? 'Opening the guestbook…' : 'The board is yours to start.'}</p>
-          </div>
-        )}
-        {error && <p className="guestbook-error" role="alert">{error}</p>}
-        {(next != null || error) && (
-          <button className="paper-button secondary-paper-button" type="button" onClick={() => onLoad(next)} disabled={loading}>
-            {loading ? 'loading…' : error ? 'try again' : 'more notes'}
-          </button>
-        )}
-      </div>
+    <section className="pinned-board" id="posted-notes" aria-labelledby="pinned-title">
+      <h2 id="pinned-title">pinned messages</h2>
+      {posts.length ? (
+        <ul className="pinned-notes">{posts.map((post) => <PinnedNote key={post.id} post={post} />)}</ul>
+      ) : !error && (
+        <p className="empty-board" role="status">{loading ? 'loading messages…' : 'no messages yet.'}</p>
+      )}
+      {error && <p className="guestbook-error" role="alert">{error}</p>}
+      {(next != null || error) && (
+        <button className="paper-button secondary-paper-button" type="button" onClick={() => onLoad(next)} disabled={loading}>
+          {loading ? 'loading…' : error ? 'try again' : 'more messages'}
+        </button>
+      )}
     </section>
   )
 }
@@ -80,7 +74,7 @@ function Composer({ onPost }) {
     if (phase !== 'editing') return
     const draft = { name: name.trim(), message: message.trim(), board: boardSnapshot.current?.() ?? null }
     if (!draft.message && !draft.board) {
-      setError('Write a note, draw something, or add a sticker first.')
+      setError('write a message, draw something, or add a sticker first.')
       return
     }
     const content = JSON.stringify(draft)
@@ -99,7 +93,7 @@ function Composer({ onPost }) {
         timer.current = setTimeout(() => setPhase('sent'), 680)
       }
     } catch (err) {
-      setError(err.name === 'TimeoutError' ? 'Posting took too long. Please try again.' : err.message)
+      setError(err.name === 'TimeoutError' ? 'posting took too long. please try again.' : err.message.toLowerCase())
       setPhase('editing')
     }
   }
@@ -114,43 +108,44 @@ function Composer({ onPost }) {
 
   const isEditing = phase === 'editing'
   return (
-    <section className="guestbook-leaf composer-leaf" id="leave-a-note" aria-labelledby="composer-title">
-      <div className="leaf-heading">
-        <h2 id="composer-title">Leave a note</h2>
-        <p>Write a message, sketch a doodle, or peel a sticker onto the whiteboard.</p>
-      </div>
+    <section className="guestbook-composer" id="leave-a-note" aria-labelledby="composer-title">
+      <header className="composer-heading">
+        <h1 id="composer-title">want to leave a message?</h1>
+        <a className="guestbook-link" href="#posted-notes">read messages ↓</a>
+      </header>
       {phase === 'sent' ? (
         <div className="thank-you-note">
-          <img src="../flower-postage-stamp.png" alt="" width="304" height="400" />
-          <h3 tabIndex={-1} ref={receiptHeading}>Thanks for leaving a note.</h3>
-          <p>{localPreview ? 'Your note was saved in this browser.' : 'Your note is on the board.'}</p>
+          <h2 tabIndex={-1} ref={receiptHeading}>thanks for leaving a message.</h2>
           <div className="receipt-actions">
-            <a href="#posted-notes">see pinned notes</a>
+            <a className="guestbook-link" href="#posted-notes">see your message ↓</a>
             <button className="paper-button secondary-paper-button" type="button" onClick={reset}>write another</button>
           </div>
         </div>
       ) : (
         <form className={phase === 'crumpling' ? 'note-form is-crumpling' : 'note-form'} onSubmit={publish} aria-busy={phase === 'sending'}>
           <fieldset disabled={!isEditing}>
-            <label className="note-field">
-              <span>name <span className="optional">(optional)</span></span>
-              <input name="name" ref={nameInput} autoComplete="nickname" placeholder="anonymous visitor" value={name} maxLength={maxName}
-                onChange={(event) => { setName(event.target.value); setError('') }} />
-            </label>
-            <label className="note-field message-field">
-              <span>message <span className="optional">(optional)</span></span>
-              <textarea name="message" rows="3" placeholder="leave a little something…" maxLength={maxMessage} value={message}
-                onChange={(event) => { setMessage(event.target.value); setError('') }} />
-              <span className="message-count" aria-hidden="true">{message.length}/{maxMessage}</span>
-            </label>
-            <div className="board-heading">
-              <h3>whiteboard</h3>
-              <span>drag or tap a sticker</span>
+            <div className="composer-fields">
+              <label className="note-field">
+                <span>name <span className="optional">(optional)</span></span>
+                <input name="name" ref={nameInput} autoComplete="nickname" placeholder="anonymous visitor" value={name} maxLength={maxName}
+                  onChange={(event) => { setName(event.target.value); setError('') }} />
+              </label>
+              <label className="note-field message-field">
+                <span>message <span className="optional">(optional)</span></span>
+                <textarea name="message" rows="4" placeholder="leave a little something…" maxLength={maxMessage} value={message}
+                  onChange={(event) => { setMessage(event.target.value); setError('') }} />
+                <span className="message-count" aria-hidden="true">{message.length}/{maxMessage}</span>
+              </label>
             </div>
-            <Sketchboard registerSnapshot={boardSnapshot} onEdit={() => setError('')} />
+            <div className="composer-sketch">
+              <div className="board-heading">
+                <h2>whiteboard</h2>
+                <span>drag or tap a sticker</span>
+              </div>
+              <Sketchboard registerSnapshot={boardSnapshot} onEdit={() => setError('')} />
+            </div>
             <div className="submit-line">
-              <span>{localPreview ? 'Saved in this browser' : 'Visible to anyone who visits'}</span>
-              <button type="submit" className="paper-button">{phase === 'sending' ? 'posting…' : localPreview ? 'save note' : 'pin my note'} <span aria-hidden="true">↗</span></button>
+              <button type="submit" className="paper-button">{phase === 'sending' ? 'posting…' : localPreview ? 'save message' : 'post message'} <span aria-hidden="true">↗</span></button>
             </div>
           </fieldset>
           {error && <p className="guestbook-error" role="alert">{error}</p>}
@@ -177,7 +172,7 @@ function Guestbook() {
       })
       setNext(data.next)
     } catch {
-      setError('The pinned notes could not load.')
+      setError('the pinned messages could not load.')
     } finally {
       setLoading(false)
     }
@@ -191,30 +186,18 @@ function Guestbook() {
 
   return (
     <div className="page guestbook-page">
+      <Click variant="ring" color="rgb(73 98 69 / 45%)" size={40} />
       <header className="masthead">
         <a className="home-link" href="../">back home</a>
         <a className="home-link" href="../about/">about me</a>
       </header>
       <main>
-        <header className="guestbook-header">
-          <div>
-            <p className="guestbook-label">the guestbook</p>
-            <h1>enjoying this site?</h1>
-          </div>
-          <img className="guestbook-stamp" src="../flower-postage-stamp.png" alt="" width="304" height="400" />
-        </header>
-        <nav className="guestbook-jump" aria-label="guestbook sections">
-          <a href="#posted-notes">pinned notes</a>
-          <a href="#leave-a-note">leave a note ↓</a>
-        </nav>
-        {localPreview && <p className="preview-notice">Local preview · Notes stay in this browser until the shared guestbook is connected.</p>}
-        <div className="guestbook-spread">
-          <PinnedNotes posts={posts} loading={loading} error={error} next={next} onLoad={readBoard} />
-          <Composer onPost={addPost} />
-        </div>
+        <Composer onPost={addPost} />
+        <PinnedNotes posts={posts} loading={loading} error={error} next={next} onLoad={readBoard} />
       </main>
     </div>
   )
 }
 
+installClickSounds()
 createRoot(document.getElementById('root')).render(<Guestbook />)

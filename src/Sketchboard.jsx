@@ -1,13 +1,26 @@
 import React, { useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import apple from './assets/stickers/apple.png'
+import catFace from './assets/stickers/cat-face.png'
+import clover from './assets/stickers/clover.png'
+import sparkles from './assets/stickers/sparkles.png'
+import goldStar from './assets/stickers/gold-star.png'
+import fish from './assets/stickers/fish.png'
+import bunnyFace from './assets/stickers/bunny-face.png'
 import bunny from './assets/stickers/bunny.png'
 import stars from './assets/stickers/stars.png'
 import leaves from './assets/stickers/leaves.png'
 import umbrella from './assets/stickers/umbrella.png'
-import { boardHeight, boardWidth, emptyBoard, inks, maxPoints, maxStickers, maxStrokes, stickerIds, stickerInset } from './guestbook-model'
+import { boardHeight, boardWidth, emptyBoard, inks, maxPoints, maxStickers, maxStrokes, stickerTrayIds, stickerInset } from './guestbook-model'
 
 const stickers = {
-  stamp: { label: 'flower stamp', src: '../flower-postage-stamp.png' },
+  apple: { label: 'apple', src: apple },
+  'cat-face': { label: 'cat', src: catFace },
+  clover: { label: 'clover', src: clover },
+  sparkles: { label: 'sparkles', src: sparkles },
+  'gold-star': { label: 'gold star', src: goldStar },
+  fish: { label: 'fish', src: fish },
+  'bunny-face': { label: 'bunny', src: bunnyFace },
   bunny: { label: 'bunny', src: bunny },
   stars: { label: 'stars', src: stars },
   leaves: { label: 'leaves', src: leaves },
@@ -71,12 +84,17 @@ function StickerImage({ id }) {
 
 export function PostedSketch({ board }) {
   const canvas = useRef(null)
-  useLayoutEffect(() => renderBoard(canvas.current, board), [board])
+  const visibleStickers = board.stickers.filter(({ id }) => Object.hasOwn(stickers, id))
+  useLayoutEffect(() => {
+    if (canvas.current) renderBoard(canvas.current, board)
+  }, [board])
+
+  if (!board.strokes.length && !visibleStickers.length) return null
 
   return (
     <div className="sketch-surface posted-sketch" role="img" aria-label="visitor’s doodle">
       <canvas ref={canvas} width={boardWidth} height={boardHeight} aria-hidden="true" />
-      {board.stickers.map(({ id, x, y }, index) => (
+      {visibleStickers.map(({ id, x, y }, index) => (
         <span className="placed-sticker" key={index} style={{ left: `${x / boardWidth * 100}%`, top: `${y / boardHeight * 100}%` }}>
           <StickerImage id={id} />
         </span>
@@ -115,7 +133,7 @@ export default function Sketchboard({ registerSnapshot, onEdit }) {
   function startStroke(event) {
     if (event.button !== 0 || stroke.current || pointer.current) return
     if (board.strokes.length >= maxStrokes) {
-      setNotice('The ink layer is full. Undo or clear a mark to keep drawing.')
+      setNotice('the ink layer is full. undo or clear a mark to keep drawing.')
       return
     }
     setNotice('')
@@ -160,7 +178,7 @@ export default function Sketchboard({ registerSnapshot, onEdit }) {
 
   function addSticker(id, position) {
     if (board.stickers.length >= maxStickers) {
-      setNotice('The sticker sheet is full. Undo or remove a sticker to add another.')
+      setNotice('the sticker sheet is full. undo or remove a sticker to add another.')
       return
     }
     commit({ ...board, stickers: [...board.stickers, { id, ...position }] })
@@ -218,7 +236,7 @@ export default function Sketchboard({ registerSnapshot, onEdit }) {
     } else if (event.key === 'Delete' || event.key === 'Backspace') {
       event.preventDefault()
       commit({ ...board, stickers: board.stickers.filter((_, i) => i !== index) })
-      setNotice('Sticker removed.')
+      setNotice('sticker removed.')
     }
   }
 
@@ -270,7 +288,7 @@ export default function Sketchboard({ registerSnapshot, onEdit }) {
       </div>
       <div className="sticker-sheet" role="group" aria-label="peelable stickers">
         <span className="sticker-label">stickers</span>
-        {stickerIds.map((id) => (
+        {stickerTrayIds.map((id) => (
           <button
             className="peel-sticker" type="button" key={id} aria-label={`add ${stickers[id].label} sticker`}
             title={stickers[id].label} onPointerDown={(event) => startSticker(event, id)}

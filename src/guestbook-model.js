@@ -6,7 +6,8 @@ export const inks = [
   { name: 'blue', color: '#3379a5' },
   { name: 'poppy', color: '#be4b3a' },
 ]
-export const stickerIds = ['stamp', 'bunny', 'stars', 'leaves', 'umbrella']
+export const stickerTrayIds = ['apple', 'cat-face', 'clover', 'sparkles', 'gold-star', 'fish', 'bunny-face']
+export const stickerIds = [...stickerTrayIds, 'stamp', 'bunny', 'stars', 'leaves', 'umbrella']
 export const emptyBoard = { strokes: [], stickers: [] }
 
 export const maxName = 40

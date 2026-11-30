@@ -283,13 +283,10 @@ button:focus-visible, a:focus-visible {
   .clipboard-link:is(:hover, :focus-visible) img { animation: clipboard-wiggle 0.45s ease-in-out; }
   .receipt-link:is(:hover, :focus-visible) img { animation: mug-tilt 0.95s ease-in-out infinite; }
   .receipt-link:is(:hover, :focus-visible) .mug-steam { animation: mug-steam 0.95s ease-out infinite; }
-  .stamp-link img { animation: stamp-bounce 0.65s 0.4s both; }
-  .stamp-link:is(:hover, :focus-visible) img { animation: stamp-peel 0.65s both; }
 }
 
-@keyframes stamp-bounce {
-  40% { transform: translateY(-5px) rotate(12deg); }
-  75% { transform: translateY(1px) rotate(-5deg); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .stamp-link:hover img { animation: stamp-peel 0.65s both; }
 }
 
 @keyframes stamp-peel {
