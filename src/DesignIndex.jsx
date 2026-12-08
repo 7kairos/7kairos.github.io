@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import designs from './designs.json'
 import './design-index.css'
@@ -21,9 +21,7 @@ function positionPreview(preview, x, y, snap = false) {
 }
 
 export default function DesignIndex({ open }) {
-  const id = useId()
   const [hovered, setHovered] = useState(null)
-  const [expanded, setExpanded] = useState(null)
   const previewRef = useRef(null)
   const activeRef = useRef(null)
   const pointRef = useRef(null)
@@ -39,7 +37,6 @@ export default function DesignIndex({ open }) {
   useEffect(() => {
     if (!open) {
       clearHover()
-      setExpanded(null)
     }
     return () => clearTimeout(settleTimer.current)
   }, [open])
@@ -58,7 +55,7 @@ export default function DesignIndex({ open }) {
   }, [open])
 
   function reveal(index, x, y) {
-    if (expanded === index || !open) return
+    if (!open) return
     activeRef.current = index
     pointRef.current = { x, y }
     positionPreview(previewRef.current, x, y, true)
@@ -79,23 +76,15 @@ export default function DesignIndex({ open }) {
     }, 90)
   }
 
-  function toggle(index) {
-    clearHover()
-    setExpanded((current) => current === index ? null : index)
-  }
-
-  const visible = open && hovered !== null && expanded !== hovered
+  const visible = open && hovered !== null
 
   return (
     <>
       <ul className="entry-list design-index" data-active={visible ? hovered : undefined}>
         {designs.map((entry, index) => (
           <li key={entry.image} className="design-index-item" data-active={visible && hovered === index ? '' : undefined}>
-            <button
+            <div
               className="entry-row design-index-row"
-              type="button"
-              aria-expanded={expanded === index}
-              aria-controls={`${id}-${index}`}
               onPointerEnter={(event) => {
                 if (event.pointerType !== 'touch' && matchMedia('(any-hover: hover)').matches) {
                   const rect = event.currentTarget.getBoundingClientRect()
@@ -105,27 +94,11 @@ export default function DesignIndex({ open }) {
               }}
               onPointerMove={(event) => track(event, index)}
               onPointerLeave={clearHover}
-              onFocus={(event) => {
-                if (event.currentTarget.matches(':focus-visible') && matchMedia('(any-hover: hover)').matches) {
-                  const rect = event.currentTarget.getBoundingClientRect()
-                  reveal(index, rect.right, rect.top + rect.height / 2)
-                }
-              }}
-              onBlur={clearHover}
-              onClick={() => toggle(index)}
-              onKeyDown={(event) => {
-                if (event.key === 'Escape') {
-                  clearHover()
-                  setExpanded(null)
-                }
-              }}
+              onPointerCancel={clearHover}
             >
               <span className="entry-title">{entry.title}</span>
               <span className="entry-year">{entry.year}</span>
               <span className="design-index-arrow" aria-hidden="true">↗</span>
-            </button>
-            <div id={`${id}-${index}`} hidden={expanded !== index} className="design-inline-preview">
-              <img src={imageUrl(entry)} alt={entry.alt} loading="lazy" decoding="async" />
             </div>
           </li>
         ))}
