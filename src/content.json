@@ -30,6 +30,10 @@
       "label": "case studies"
     },
     {
+      "id": "designs",
+      "label": "designs"
+    },
+    {
       "id": "projects",
       "label": "projects",
       "entries": [

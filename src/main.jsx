@@ -6,6 +6,7 @@ import '@fontsource/ibm-plex-mono/latin-500.css'
 import content from './content.json'
 import Education from './Education'
 import EntryList from './EntryList'
+import DesignIndex from './DesignIndex'
 import LinkPreview from './LinkPreview'
 import caseStudies from './case-studies.json'
 import SkyScene from './SkyScene'
@@ -198,7 +199,11 @@ function PortfolioSection({ id, label, entries, initiallyOpen }) {
       </h2>
       <div className={`section-preview disclosure-panel${open ? ' is-open' : ''}`} id={id} inert={!open}>
         <div className="disclosure-inner">
-          <EntryList entries={entries} openEntries={openEntries} onToggleEntry={toggleEntry} />
+          {id === 'designs' ? (
+            <DesignIndex open={open} />
+          ) : (
+            <EntryList entries={entries} openEntries={openEntries} onToggleEntry={toggleEntry} />
+          )}
         </div>
       </div>
     </div>
@@ -216,7 +221,7 @@ function Sections() {
           id={id}
           label={label}
           entries={id === 'case-studies' ? caseStudyEntries : entries}
-          initiallyOpen={id === 'case-studies' && (view === 'case-studies' || view === 'works')}
+          initiallyOpen={(id === 'case-studies' && (view === 'case-studies' || view === 'works')) || (id === 'designs' && view === 'designs')}
         />
       ))}
     </section>
