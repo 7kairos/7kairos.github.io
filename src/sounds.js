@@ -25,25 +25,44 @@ function tone(frequency, duration, volume, type = 'sine', endFrequency = frequen
   oscillator.stop(now + duration)
 }
 
-function clickSound(isLink) {
-  if (isLink) {
-    tone(1080, 0.045, 0.024, 'sine', 720)
-    setTimeout(() => tone(1380, 0.035, 0.012, 'sine', 1100), 32)
-  } else {
-    tone(520, 0.04, 0.025, 'triangle', 300)
+let clickVoice
+let clickSoundsInstalled = false
+
+function clickSound() {
+  const context = getAudio()
+  if (!context) return
+  const now = context.currentTime
+  if (clickVoice) {
+    try { clickVoice.stop(now) } catch {}
   }
+  const oscillator = context.createOscillator()
+  const gain = context.createGain()
+  const duration = 0.04
+  oscillator.type = 'triangle'
+  oscillator.frequency.setValueAtTime(520, now)
+  oscillator.frequency.exponentialRampToValueAtTime(300, now + duration)
+  gain.gain.setValueAtTime(0.025, now)
+  gain.gain.exponentialRampToValueAtTime(0.001, now + duration)
+  oscillator.connect(gain).connect(context.destination)
+  clickVoice = oscillator
+  oscillator.onended = () => {
+    oscillator.disconnect()
+    gain.disconnect()
+    if (clickVoice === oscillator) clickVoice = undefined
+  }
+  oscillator.start(now)
+  oscillator.stop(now + duration)
 }
 
 export function installClickSounds() {
-  const onPointer = (event) => {
-    const target = event.target instanceof Element ? event.target : null
-    clickSound(Boolean(target?.closest('a[href]')))
-  }
-  const onKeyboardClick = (event) => {
-    if (event.detail === 0) clickSound(event.target instanceof Element && Boolean(event.target.closest('a[href]')))
-  }
-  document.addEventListener('pointerdown', onPointer, { capture: true, passive: true })
-  document.addEventListener('click', onKeyboardClick, true)
+  if (clickSoundsInstalled) return
+  clickSoundsInstalled = true
+  document.addEventListener('pointerdown', event => {
+    if (event.isPrimary && event.button === 0) clickSound()
+  }, { capture: true, passive: true })
+  document.addEventListener('click', event => {
+    if (event.detail === 0) clickSound()
+  }, true)
 }
 
 export function playPrintSound() {
