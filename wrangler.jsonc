@@ -2,16 +2,6 @@
   "name": "khloe-portfolio",
   "main": "dist/server/index.js",
   "compatibility_date": "2026-11-24",
-  "vars": {
-    "GUESTBOOK_SITE_ORIGIN": "https://7kairos.github.io"
-  },
-  "ratelimits": [
-    {
-      "name": "GUESTBOOK_WRITES",
-      "namespace_id": "17471",
-      "simple": { "limit": 8, "period": 60 }
-    }
-  ],
   "d1_databases": [
     {
       "binding": "DB",

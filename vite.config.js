@@ -5,7 +5,6 @@ import localApi from './scripts/local-api.js'
 const pages = [
   'index.html',
   'about/index.html',
-  'reviews/index.html',
   'receipt/index.html',
   'works/scam-awareness/index.html',
   'works/rpi-lost-and-found/index.html',

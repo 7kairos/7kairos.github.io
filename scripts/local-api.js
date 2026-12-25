@@ -1,6 +1,5 @@
-import { mkdirSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { handleVisit } from '../server/worker.js'
-import { handleGuestbook } from '../server/guestbook.js'
 
 function sqliteBinding(sqlite) {
   return {
@@ -23,17 +22,12 @@ async function configureApi(server) {
   const visits = new DatabaseSync(':memory:')
   visits.exec(readFileSync(new URL('../drizzle/0000_visit_sessions.sql', import.meta.url), 'utf8'))
 
-  const localData = new URL('../node_modules/.cache/', import.meta.url)
-  mkdirSync(localData, { recursive: true })
-  const guestbook = new DatabaseSync(new URL('portfolio-guestbook.sqlite', localData))
-  guestbook.exec(readFileSync(new URL('../drizzle/0001_guestbook.sql', import.meta.url), 'utf8'))
   const visitDb = sqliteBinding(visits)
-  const guestbookDb = sqliteBinding(guestbook)
-  server.httpServer?.once('close', () => { visits.close(); guestbook.close() })
+  server.httpServer?.once('close', () => visits.close())
 
   server.middlewares.use(async (req, res, next) => {
     const url = new URL(req.url, 'http://localhost')
-    if (url.pathname !== '/api/visit' && url.pathname !== '/api/guestbook') return next()
+    if (url.pathname !== '/api/visit') return next()
 
     const hasBody = req.method !== 'GET' && req.method !== 'HEAD'
     const request = new Request(url, {
@@ -41,9 +35,7 @@ async function configureApi(server) {
       headers: { 'Content-Type': req.headers['content-type'] ?? '' },
       ...(hasBody && { body: req, duplex: 'half' }),
     })
-    const result = url.pathname === '/api/visit'
-      ? await handleVisit(request, visitDb)
-      : await handleGuestbook(request, { DB: guestbookDb })
+    const result = await handleVisit(request, visitDb)
     res.writeHead(result.status, Object.fromEntries(result.headers))
     res.end(await result.text())
   })

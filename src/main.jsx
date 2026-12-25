@@ -156,14 +156,11 @@ function Weather() {
           <div className="activity-links">
             <LinkPreview
               className="activity-link clipboard-link"
-              href="https://drive.google.com/file/d/1gQ_dMR0HYAbl7n5gvvmEhzVRAebZDPNp/view"
+              href="https://drive.google.com/file/d/1HZuLGW0ZFJMvGR6U6iqrHFQ4G3vCINgP/view?usp=sharing"
               aria-label="my resume!"
               preview="( *ˊᵕˋ) my resume!"
             >
               <img src={`${import.meta.env.BASE_URL}resume-paperclip.png`} width="115" height="128" alt="" />
-            </LinkPreview>
-            <LinkPreview className="activity-link stamp-link" href="./reviews/" aria-label="leave a message in the guestbook" preview="(˶ᵔ ᵕ ᵔ˶) leave a message?">
-              <img src={`${import.meta.env.BASE_URL}flower-postage-stamp.png`} width="304" height="400" alt="" />
             </LinkPreview>
             <LinkPreview className="activity-link receipt-link" href="./about/" aria-label="about me" preview="( ˘▽˘)っ about me!">
               <img src={`${import.meta.env.BASE_URL}matcha-mug.png`} width="135" height="128" alt="" />

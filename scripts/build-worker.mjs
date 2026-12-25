@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { extname, join } from 'node:path'
 import { build } from 'vite'
 
@@ -34,8 +34,5 @@ function collectAssets(directory, prefix = '') {
 
 collectAssets('dist/client')
 mkdirSync('dist/server', { recursive: true })
-mkdirSync('dist/src', { recursive: true })
-copyFileSync('server/guestbook.js', 'dist/server/guestbook.js')
-copyFileSync('src/guestbook-model.js', 'dist/src/guestbook-model.js')
 const worker = readFileSync('server/worker.js', 'utf8')
 writeFileSync('dist/server/index.js', `${worker}\nconst siteAssets = ${JSON.stringify(assets)}\n`)

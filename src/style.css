@@ -285,15 +285,6 @@ button:focus-visible, a:focus-visible {
   .receipt-link:is(:hover, :focus-visible) .mug-steam { animation: mug-steam 0.95s ease-out infinite; }
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .stamp-link:hover img { animation: stamp-peel 0.65s both; }
-}
-
-@keyframes stamp-peel {
-  45% { transform: perspective(90px) translateY(-5px) rotateY(-22deg) rotate(12deg); }
-  75% { transform: rotate(-5deg); }
-}
-
 @keyframes clipboard-wiggle {
   35% { transform: translateY(-3px) rotate(-13deg); }
   70% { transform: translateY(-1px) rotate(4deg); }
